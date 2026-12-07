@@ -1,5 +1,5 @@
 import express from 'express';
-import Task from './taskModel.js';
+import Workout from './workoutModel.js';
 import asyncHandler from 'express-async-handler';
 
 const router = express.Router();
