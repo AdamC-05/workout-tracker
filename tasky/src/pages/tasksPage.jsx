@@ -16,10 +16,9 @@ function TasksPage() {
   }, []);
 
   const [formState, setFormState] = useState({
-    title: "",
-    description: "",
-    deadline: "",
-    priority: "Low"
+    name: "",
+    notes: "",
+    date: ""
   });
 
   //console.log(formState);
@@ -43,17 +42,14 @@ function TasksPage() {
     let form = { ...formState };
 
     switch (event.target.name) {
-      case "title":
-        form.title = event.target.value;
+      case "name":
+        form.name = event.target.value;
         break;
-      case "description":
-        form.description = event.target.value;
+      case "notes":
+        form.notes = event.target.value;
         break;
-      case "deadline":
-        form.deadline = event.target.value;
-        break;
-      case "priority":
-        form.priority = event.target.value;
+      case "date":
+        form.date = event.target.value;
         break;
       default:
         form = formState;
