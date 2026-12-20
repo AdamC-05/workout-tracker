@@ -6,14 +6,7 @@ const router = express.Router();
 
 // Get a user's tasks
 router.get('/', async (req, res) => {
-    console.log(req.user);
     const tasks = await Workout.find({ userId: `${req.user._id}`});
-    res.status(200).json(tasks);
-});
-
-// Get a user's tasks
-router.get('/user/:uid', async (req, res) => {
-    const tasks = await Workout.find({ userId: `${req.params.uid}`});
     res.status(200).json(tasks);
 });
 
@@ -28,11 +21,14 @@ router.post('/', asyncHandler(async (req, res) => {
 
 // Update Workout
 router.put('/:id', async (req, res) => {
-    if (req.body._id) delete req.body._id;
+    const { name, notes, date, muscleGroup, sets, reps, weight } = req.body;
 
     const result = await Workout.updateOne({
         _id: req.params.id,
-    }, req.body);
+        userId: req.user._id,
+    }, {
+        $set: { name, notes, date, muscleGroup, sets, reps, weight }
+    }, { runValidators: true });
 
     if (result.matchedCount) {
         res.status(200).json({ code: 200, msg: 'Workout Updated Successfully' });
@@ -45,6 +41,7 @@ router.put('/:id', async (req, res) => {
 router.delete('/:id', async (req, res) => {
     const result = await Workout.deleteOne({
         _id: req.params.id,
+        userId: req.user._id,
     });
 
     if (result.deletedCount) {
