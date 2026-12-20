@@ -17,12 +17,12 @@ const Task = (props) => {
     >
       <Card
         sx={{
-          backgroundColor: props.done ? 'lightgrey' : 'lightblue',
+          backgroundColor: 'lightblue',
           padding: '20px'
         }}
       >
         <CardHeader
-          title={props.title}
+          title={props.name}
           sx={{
             backgroundColor: 'white',
             borderRadius: '3px',
@@ -46,9 +46,25 @@ const Task = (props) => {
               variant="subtitle2"
               color="text.primary"
             >
-              Due: {props.deadline}
+              Date: {props.date ? props.date.slice(0, 10) : ""}
             </Typography>
           </Box>
+
+          <Typography>
+            Muscle Group: {props.muscleGroup}
+          </Typography>
+
+          <Typography>
+            Sets: {props.sets}
+          </Typography>
+
+          <Typography>
+            Reps: {props.reps}
+          </Typography>
+
+          <Typography>
+            Weight: {props.weight} kg
+          </Typography>
 
           <Typography
             component="p"
@@ -56,7 +72,7 @@ const Task = (props) => {
             align="center"
             sx={{ fontStyle: 'italic' }}
           >
-            {props.description}
+            {props.notes}
           </Typography>
         </CardContent>
 
@@ -66,15 +82,6 @@ const Task = (props) => {
             padding: '20px'
           }}
         >
-          <Button
-            variant="contained"
-            size="small"
-            color="success"
-            onClick={props.markDone}
-          >
-            Done
-          </Button>
-
           <Button
             variant="contained"
             size="small"

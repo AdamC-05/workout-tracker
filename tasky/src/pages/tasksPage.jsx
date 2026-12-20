@@ -95,13 +95,14 @@ function TasksPage() {
         >
           {taskState.tasks.map((task, index) => (
             <Task
-              title={task.title}
-              description={task.description}
-              deadline={task.deadline}
-              done={task.done}
-              priority={task.priority}
+              name={task.name}
+              notes={task.notes}
+              date={task.date}
+              muscleGroup={task.muscleGroup}
+              sets={task.sets}
+              reps={task.reps}
+              weight={task.weight}
               key={task._id}
-              markDone={() => doneHandler(index)}
               deleteTask={() => deleteHandler(index)}
             />
           ))}
