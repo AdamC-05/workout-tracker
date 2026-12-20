@@ -19,7 +19,10 @@ function TasksPage() {
     name: "",
     notes: "",
     date: "",
-    muscleGroup: "Chest"
+    muscleGroup: "Chest",
+    sets: "",
+    reps: "",
+    weight: ""
   });
 
   //console.log(formState);
@@ -54,6 +57,15 @@ function TasksPage() {
         break;
       case "muscleGroup":
         form.muscleGroup = event.target.value;
+        break;
+      case "sets":
+        form.sets = event.target.value;
+        break;
+      case "reps":
+        form.reps = event.target.value;
+        break;
+      case "weight":
+        form.weight = event.target.value;
         break;
       default:
         form = formState;
