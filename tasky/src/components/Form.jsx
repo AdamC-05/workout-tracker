@@ -45,6 +45,39 @@ const AddTaskForm = (props) => {
   <div>
     <TextField
       required
+      name="sets"
+      label="Sets"
+      type="number"
+      slotProps={{ inputLabel: { shrink: true }, htmlInput: { min: 1 } }}
+      onChange={(event) => props.change(event)}
+    />
+  </div>
+
+  <div>
+    <TextField
+      required
+      name="reps"
+      label="Reps"
+      type="number"
+      slotProps={{ inputLabel: { shrink: true }, htmlInput: { min: 1 } }}
+      onChange={(event) => props.change(event)}
+    />
+  </div>
+
+  <div>
+    <TextField
+      required
+      name="weight"
+      label="Weight (kg)"
+      type="number"
+      slotProps={{ inputLabel: { shrink: true }, htmlInput: { min: 0, step: "any" } }}
+      onChange={(event) => props.change(event)}
+    />
+  </div>
+
+  <div>
+    <TextField
+      required
       name="date"
       label="Workout Date"
       slotProps={{ inputLabel: { shrink: true } }}
