@@ -18,7 +18,8 @@ function TasksPage() {
   const [formState, setFormState] = useState({
     name: "",
     notes: "",
-    date: ""
+    date: "",
+    muscleGroup: "Chest"
   });
 
   //console.log(formState);
@@ -50,6 +51,9 @@ function TasksPage() {
         break;
       case "date":
         form.date = event.target.value;
+        break;
+      case "muscleGroup":
+        form.muscleGroup = event.target.value;
         break;
       default:
         form = formState;

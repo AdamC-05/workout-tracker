@@ -1,6 +1,7 @@
 import Box from '@mui/material/Box';
 import TextField from '@mui/material/TextField';
 import Button from '@mui/material/Button';
+import MenuItem from '@mui/material/MenuItem';
 
 
 const AddTaskForm = (props) => {
@@ -22,6 +23,23 @@ const AddTaskForm = (props) => {
       slotProps={{ inputLabel: { shrink: true } }}
       onChange={(event) => props.change(event)}
     />
+  </div>
+
+  <div>
+    <TextField
+      select
+      required
+      name="muscleGroup"
+      label="Muscle Group"
+      defaultValue="Chest"
+      onChange={(event) => props.change(event)}
+    >
+      <MenuItem value="Chest">Chest</MenuItem>
+      <MenuItem value="Back">Back</MenuItem>
+      <MenuItem value="Legs">Legs</MenuItem>
+      <MenuItem value="Shoulders">Shoulders</MenuItem>
+      <MenuItem value="Arms">Arms</MenuItem>
+    </TextField>
   </div>
 
   <div>
