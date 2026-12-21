@@ -85,6 +85,15 @@ const Task = (props) => {
           <Button
             variant="contained"
             size="small"
+            color="primary"
+            onClick={props.editTask}
+          >
+            Edit
+          </Button>
+
+          <Button
+            variant="contained"
+            size="small"
             color="error"
             onClick={props.deleteTask}
           >
