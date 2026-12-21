@@ -1,6 +1,8 @@
-export const getTasks = async () => {
+export const getTasks = async (muscleGroup = "") => {
+    const query = muscleGroup ? `?muscleGroup=${encodeURIComponent(muscleGroup)}` : "";
+
     const response = await fetch(
-        `http://localhost:8080/api/workouts`, {
+        `http://localhost:8080/api/workouts${query}`, {
             headers: {
                 'Authorization': window.localStorage.getItem('token')
             }
@@ -49,7 +51,7 @@ export const updateTask = async (data) => {
             body: JSON.stringify(data)
         }
     )
-        return res.json();
+    return res.json();
 };
 
 export const login = async (username, password) => {

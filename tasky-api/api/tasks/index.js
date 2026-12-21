@@ -6,7 +6,13 @@ const router = express.Router();
 
 // Get a user's tasks
 router.get('/', async (req, res) => {
-    const tasks = await Workout.find({ userId: `${req.user._id}`});
+    const filter = { userId: `${req.user._id}` };
+
+    if (typeof req.query.muscleGroup === "string" && req.query.muscleGroup !== "") {
+        filter.muscleGroup = req.query.muscleGroup;
+    }
+
+    const tasks = await Workout.find(filter);
     res.status(200).json(tasks);
 });
 
