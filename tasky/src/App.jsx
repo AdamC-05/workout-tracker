@@ -20,7 +20,7 @@ const App = () => {
           <Route path="/signup" element={< SignupPage />} />
           <Route path="/profile" element={< ProfilePage />} />
           <Route element={<ProtectedRoutes />}>
-            <Route path="/tasks" element={< TasksPage />} />
+            <Route path="/workouts" element={< TasksPage />} />
           </Route>
           <Route path="*" element={<Navigate to="/" />} />
         </Routes>
