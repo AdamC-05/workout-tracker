@@ -8,6 +8,7 @@ import Container from '@mui/material/Container';
 function TasksPage() {
 
   const [taskState, setTaskState] = useState({ tasks: [] });
+  const [editingId, setEditingId] = useState(null);
 
   useEffect(() => {
     getTasks().then(tasks => {
@@ -27,11 +28,31 @@ function TasksPage() {
 
   //console.log(formState);
 
-  const doneHandler = (taskIndex) => {
-    const tasks = [...taskState.tasks];
-    tasks[taskIndex].done = !tasks[taskIndex].done;
-    updateTask(tasks[taskIndex]);
-    setTaskState({ tasks });
+  const resetForm = () => {
+    setEditingId(null);
+    setFormState({
+      name: "",
+      notes: "",
+      date: "",
+      muscleGroup: "Chest",
+      sets: "",
+      reps: "",
+      weight: ""
+    });
+  }
+
+  const editHandler = (taskIndex) => {
+    const task = taskState.tasks[taskIndex];
+    setEditingId(task._id);
+    setFormState({
+      name: task.name,
+      notes: task.notes ?? "",
+      date: task.date ? task.date.slice(0, 10) : "",
+      muscleGroup: task.muscleGroup,
+      sets: task.sets ?? "",
+      reps: task.reps ?? "",
+      weight: task.weight ?? ""
+    });
   }
 
   const deleteHandler = (taskIndex) => {
@@ -40,6 +61,10 @@ function TasksPage() {
     tasks.splice(taskIndex, 1);
     deleteTask(id);
     setTaskState({ tasks });
+
+    if (editingId === id) {
+      resetForm();
+    }
   }
 
   const formChangeHandler = (event) => {
@@ -77,9 +102,37 @@ function TasksPage() {
     event.preventDefault();
     const tasks = taskState.tasks ? [...taskState.tasks] : [];
     const form = { ...formState };
-    const newTask = await addTask(form);
-    tasks.push(newTask);
-    setTaskState({ tasks });
+
+    try {
+      if (editingId !== null) {
+        const result = await updateTask({ ...form, _id: editingId });
+
+        if (result.code !== 200) {
+          alert(result.msg || "Unable to update Workout");
+          return;
+        }
+
+        const updatedTasks = tasks.map(task =>
+          task._id === editingId ? { ...task, ...form } : task
+        );
+        setTaskState({ tasks: updatedTasks });
+      } else {
+        const newTask = await addTask(form);
+
+        if (!newTask._id) {
+          alert(newTask.msg || "Unable to add Workout");
+          return;
+        }
+
+        tasks.push(newTask);
+        setTaskState({ tasks });
+      }
+
+      resetForm();
+    } catch (error) {
+      console.error(error);
+      alert("Unable to save Workout");
+    }
   }
 
   return (
@@ -103,6 +156,7 @@ function TasksPage() {
               reps={task.reps}
               weight={task.weight}
               key={task._id}
+              editTask={() => editHandler(index)}
               deleteTask={() => deleteHandler(index)}
             />
           ))}
@@ -125,6 +179,9 @@ function TasksPage() {
           <AddTaskForm
             submit={formSubmitHandler}
             change={formChangeHandler}
+            formState={formState}
+            editingId={editingId}
+            cancelEdit={resetForm}
           />
         </Grid>
       </Container>

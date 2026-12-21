@@ -20,6 +20,7 @@ const AddTaskForm = (props) => {
       id="outlined-required"
       name="name"
       label="Exercise Name"
+      value={props.formState.name}
       slotProps={{ inputLabel: { shrink: true } }}
       onChange={(event) => props.change(event)}
     />
@@ -31,7 +32,7 @@ const AddTaskForm = (props) => {
       required
       name="muscleGroup"
       label="Muscle Group"
-      defaultValue="Chest"
+      value={props.formState.muscleGroup}
       onChange={(event) => props.change(event)}
     >
       <MenuItem value="Chest">Chest</MenuItem>
@@ -48,6 +49,7 @@ const AddTaskForm = (props) => {
       name="sets"
       label="Sets"
       type="number"
+      value={props.formState.sets}
       slotProps={{ inputLabel: { shrink: true }, htmlInput: { min: 1 } }}
       onChange={(event) => props.change(event)}
     />
@@ -59,6 +61,7 @@ const AddTaskForm = (props) => {
       name="reps"
       label="Reps"
       type="number"
+      value={props.formState.reps}
       slotProps={{ inputLabel: { shrink: true }, htmlInput: { min: 1 } }}
       onChange={(event) => props.change(event)}
     />
@@ -70,6 +73,7 @@ const AddTaskForm = (props) => {
       name="weight"
       label="Weight (kg)"
       type="number"
+      value={props.formState.weight}
       slotProps={{ inputLabel: { shrink: true }, htmlInput: { min: 0, step: "any" } }}
       onChange={(event) => props.change(event)}
     />
@@ -80,6 +84,7 @@ const AddTaskForm = (props) => {
       required
       name="date"
       label="Workout Date"
+      value={props.formState.date}
       slotProps={{ inputLabel: { shrink: true } }}
       type="date"
       onChange={(event) => props.change(event)}
@@ -91,6 +96,7 @@ const AddTaskForm = (props) => {
       name="notes"
       id="outlined-multiline-static"
       label="Notes"
+      value={props.formState.notes}
       slotProps={{ inputLabel: { shrink: true } }}
       multiline
       rows={4}
@@ -109,9 +115,27 @@ const AddTaskForm = (props) => {
         width: '95%'
       }}
     >
-      Add Workout
+      {props.editingId !== null ? "Update Workout" : "Add Workout"}
     </Button>
   </div>
+
+  {props.editingId !== null && (
+    <div>
+      <Button
+        type="button"
+        variant="outlined"
+        color="primary"
+        onClick={props.cancelEdit}
+        sx={{
+          m: 1,
+          p: 1,
+          width: '95%'
+        }}
+      >
+        Cancel
+      </Button>
+    </div>
+  )}
 </Box>
 
   );
