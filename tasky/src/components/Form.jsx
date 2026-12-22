@@ -10,7 +10,8 @@ const AddTaskForm = (props) => {
     <Box
   component="form"
   sx={{
-    '& .MuiOutlinedInput-root': { m: 1, width: '30ch' },
+    width: '100%',
+    '& .MuiFormControl-root': { mb: 2, width: '100%' },
   }}
   onSubmit={props.submit}
 >
@@ -99,7 +100,7 @@ const AddTaskForm = (props) => {
       value={props.formState.notes}
       slotProps={{ inputLabel: { shrink: true } }}
       multiline
-      rows={4}
+      rows={3}
       onChange={(event) => props.change(event)}
     />
   </div>
@@ -110,9 +111,8 @@ const AddTaskForm = (props) => {
       variant="contained"
       color="primary"
       sx={{
-        m: 1,
         p: 1,
-        width: '95%'
+        width: '100%'
       }}
     >
       {props.editingId !== null ? "Update Workout" : "Add Workout"}
@@ -127,9 +127,9 @@ const AddTaskForm = (props) => {
         color="primary"
         onClick={props.cancelEdit}
         sx={{
-          m: 1,
+          mt: 1,
           p: 1,
-          width: '95%'
+          width: '100%'
         }}
       >
         Cancel

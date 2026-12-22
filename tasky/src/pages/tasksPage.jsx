@@ -7,6 +7,7 @@ import { getTasks, addTask, deleteTask, updateTask } from "../api/tasky-api";
 import Grid from '@mui/material/Grid';
 import Container from '@mui/material/Container';
 import Typography from '@mui/material/Typography';
+import Box from '@mui/material/Box';
 
 function TasksPage() {
 
@@ -141,60 +142,65 @@ function TasksPage() {
   }
 
   return (
-    <>
-      {/* Task Card Grid */}
-      <Container maxWidth="md" component="main">
-        {isPending && <Typography>Loading workouts...</Typography>}
-        {isError && <Typography color="error">Unable to load workouts</Typography>}
-        <Grid
-          container
-          spacing={5}
-          sx={{
-            justifyContent: "center"
-          }}
-        >
-          {tasks.map((task, index) => (
-            <Task
-              name={task.name}
-              notes={task.notes}
-              date={task.date}
-              muscleGroup={task.muscleGroup}
-              sets={task.sets}
-              reps={task.reps}
-              weight={task.weight}
-              key={task._id}
-              editTask={() => editHandler(index)}
-              deleteTask={() => deleteHandler(index)}
+    <Container maxWidth="lg" component="main" sx={{ py: 3 }}>
+      <Grid container spacing={3} alignItems="flex-start">
+
+        {/* Task Card Grid */}
+        <Grid size={{ xs: 12, md: 8 }}>
+          <Typography variant="h4" sx={{ fontWeight: 'bold', mb: 3 }}>
+            My Workouts
+          </Typography>
+
+          {isPending && <Typography>Loading workouts...</Typography>}
+          {isError && <Typography color="error">Unable to load workouts</Typography>}
+          {!isPending && !isError && tasks.length === 0 && (
+            <Typography color="text.secondary">No workouts added yet.</Typography>
+          )}
+
+          <Grid container spacing={2}>
+            {tasks.map((task, index) => (
+              <Task
+                name={task.name}
+                notes={task.notes}
+                date={task.date}
+                muscleGroup={task.muscleGroup}
+                sets={task.sets}
+                reps={task.reps}
+                weight={task.weight}
+                key={task._id}
+                editTask={() => editHandler(index)}
+                deleteTask={() => deleteHandler(index)}
+              />
+            ))}
+          </Grid>
+        </Grid>
+        {/* End Task Card Grid */}
+
+        {/* Add Task Form */}
+        <Grid size={{ xs: 12, md: 4 }}>
+          <Box sx={{
+            backgroundColor: 'white',
+            border: '1px solid #e2e8f0',
+            borderRadius: '12px',
+            p: 3
+          }}>
+            <Typography variant="h5" sx={{ fontWeight: 'bold', mb: 3 }}>
+              {editingId !== null ? "Edit Workout" : "Add Workout"}
+            </Typography>
+
+            <AddTaskForm
+              submit={formSubmitHandler}
+              change={formChangeHandler}
+              formState={formState}
+              editingId={editingId}
+              cancelEdit={resetForm}
             />
-          ))}
+          </Box>
         </Grid>
-      </Container>
-      {/* End Task Card Grid */}
+        {/* End Add Task Form */}
 
-      {/* Footer - Add Task Form */}
-      <Container
-        component="footer"
-        sx={{
-          borderTop: (theme) => `1px solid ${theme.palette.divider}`,
-          my: 6,
-          py: 6,
-        }}
-      >
-        <Grid container sx={{
-          justifyContent: "center"
-        }}>
-          <AddTaskForm
-            submit={formSubmitHandler}
-            change={formChangeHandler}
-            formState={formState}
-            editingId={editingId}
-            cancelEdit={resetForm}
-          />
-        </Grid>
-      </Container>
-      {/* End Footer */}
-
-    </>
+      </Grid>
+    </Container>
   );
 }
 
