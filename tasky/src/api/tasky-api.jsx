@@ -8,7 +8,17 @@ export const getTasks = async (muscleGroup = "") => {
             }
         }
     )
-    return response.json();
+    if (!response.ok) {
+        throw new Error("Unable to load workouts");
+    }
+
+    const tasks = await response.json();
+
+    if (!Array.isArray(tasks)) {
+        throw new Error("Unable to load workouts");
+    }
+
+    return tasks;
 };
 
 export const addTask = async(data) => {
@@ -51,7 +61,7 @@ export const updateTask = async (data) => {
             body: JSON.stringify(data)
         }
     )
-    return res.json();
+        return res.json();
 };
 
 export const login = async (username, password) => {
