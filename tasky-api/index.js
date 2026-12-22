@@ -9,6 +9,10 @@ import authenticate from './authenticate/index.js';
 dotenv.config();
 
 const errHandler = (err, req, res, next) => {
+    if (err.name === 'ValidationError') {
+        return res.status(400).json({ code: 400, msg: err.message });
+    }
+
     if (process.env.NODE_ENV === 'production') {
         return res.status(500).send('Something went wrong!');
     }
