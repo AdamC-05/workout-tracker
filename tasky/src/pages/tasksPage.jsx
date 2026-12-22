@@ -1,20 +1,23 @@
 import Task from '../components/Task';
 import AddTaskForm from '../components/Form';
-import { useState, useEffect } from 'react';
+import { useState, useContext } from 'react';
+import { useQuery, useQueryClient } from '@tanstack/react-query';
+import { AuthContext } from '../contexts/authContext';
 import { getTasks, addTask, deleteTask, updateTask } from "../api/tasky-api";
 import Grid from '@mui/material/Grid';
 import Container from '@mui/material/Container';
+import Typography from '@mui/material/Typography';
 
 function TasksPage() {
 
-  const [taskState, setTaskState] = useState({ tasks: [] });
+  const context = useContext(AuthContext);
+  const queryClient = useQueryClient();
   const [editingId, setEditingId] = useState(null);
 
-  useEffect(() => {
-    getTasks().then(tasks => {
-      setTaskState({ tasks: tasks });
-    });
-  }, []);
+  const { data: tasks = [], isPending, isError } = useQuery({
+    queryKey: ['workouts', context.userName, ""],
+    queryFn: () => getTasks(),
+  });
 
   const [formState, setFormState] = useState({
     name: "",
@@ -42,7 +45,7 @@ function TasksPage() {
   }
 
   const editHandler = (taskIndex) => {
-    const task = taskState.tasks[taskIndex];
+    const task = tasks[taskIndex];
     setEditingId(task._id);
     setFormState({
       name: task.name,
@@ -55,15 +58,25 @@ function TasksPage() {
     });
   }
 
-  const deleteHandler = (taskIndex) => {
-    const tasks = [...taskState.tasks];
+  const deleteHandler = async (taskIndex) => {
     const id = tasks[taskIndex]._id;
-    tasks.splice(taskIndex, 1);
-    deleteTask(id);
-    setTaskState({ tasks });
 
-    if (editingId === id) {
-      resetForm();
+    try {
+      const result = await deleteTask(id);
+
+      if (!result.ok) {
+        alert("Unable to delete Workout");
+        return;
+      }
+
+      if (editingId === id) {
+        resetForm();
+      }
+
+      await queryClient.invalidateQueries({ queryKey: ['workouts', context.userName] });
+    } catch (error) {
+      console.error(error);
+      alert("Unable to delete Workout");
     }
   }
 
@@ -100,7 +113,6 @@ function TasksPage() {
 
   const formSubmitHandler = async (event) => {
     event.preventDefault();
-    const tasks = taskState.tasks ? [...taskState.tasks] : [];
     const form = { ...formState };
 
     try {
@@ -111,11 +123,6 @@ function TasksPage() {
           alert(result.msg || "Unable to update Workout");
           return;
         }
-
-        const updatedTasks = tasks.map(task =>
-          task._id === editingId ? { ...task, ...form } : task
-        );
-        setTaskState({ tasks: updatedTasks });
       } else {
         const newTask = await addTask(form);
 
@@ -123,11 +130,9 @@ function TasksPage() {
           alert(newTask.msg || "Unable to add Workout");
           return;
         }
-
-        tasks.push(newTask);
-        setTaskState({ tasks });
       }
 
+      await queryClient.invalidateQueries({ queryKey: ['workouts', context.userName] });
       resetForm();
     } catch (error) {
       console.error(error);
@@ -139,6 +144,8 @@ function TasksPage() {
     <>
       {/* Task Card Grid */}
       <Container maxWidth="md" component="main">
+        {isPending && <Typography>Loading workouts...</Typography>}
+        {isError && <Typography color="error">Unable to load workouts</Typography>}
         <Grid
           container
           spacing={5}
@@ -146,7 +153,7 @@ function TasksPage() {
             justifyContent: "center"
           }}
         >
-          {taskState.tasks.map((task, index) => (
+          {tasks.map((task, index) => (
             <Task
               name={task.name}
               notes={task.notes}
