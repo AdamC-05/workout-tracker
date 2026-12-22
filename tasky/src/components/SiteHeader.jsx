@@ -8,9 +8,9 @@ const Header = () => {
   const navigate = useNavigate();
 
   return (
-    <AppBar position="static" elevation={0} sx={{ bgcolor: "#4f4f4f", mb: '1em'}}>
-      <Toolbar sx={{ justifyContent: "space-between" }}>
-        <Box sx={{ display: "flex", alignItems: "center", gap: 3 }}>
+    <AppBar position="static" elevation={0} sx={{ bgcolor: "#0f172a", mb: '1em'}}>
+      <Toolbar sx={{ justifyContent: "space-between", flexWrap: "wrap", gap: 1, py: 1 }}>
+        <Box sx={{ display: "flex", alignItems: "center", gap: 3, flexWrap: "wrap" }}>
           <Typography
             variant="h5"
             component={Link}
@@ -20,7 +20,7 @@ const Header = () => {
             Workout Tracker
           </Typography>
 
-          <Box component="nav" sx={{ display: "flex", gap: 3 }}>
+          <Box component="nav" sx={{ display: "flex", gap: 2, flexWrap: "wrap" }}>
             {context.isAuthenticated ? (
               <>
                 <Button color="inherit" component={Link} to="/workouts">

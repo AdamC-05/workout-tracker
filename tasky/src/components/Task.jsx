@@ -13,64 +13,81 @@ const Task = (props) => {
   return (
     <Grid
       key={props.id}
-      size={{ xs: 12, md: 4 }}
+      size={{ xs: 12, sm: 6 }}
     >
       <Card
+        elevation={0}
         sx={{
-          backgroundColor: 'lightblue',
-          padding: '20px'
+          backgroundColor: 'white',
+          border: '1px solid #e2e8f0',
+          borderTop: '4px solid #1976d2',
+          borderRadius: '12px',
+          padding: '10px',
+          height: '100%',
+          boxSizing: 'border-box'
         }}
       >
         <CardHeader
           title={props.name}
+          subheader={props.muscleGroup}
           sx={{
-            backgroundColor: 'white',
-            borderRadius: '3px',
-            padding: '20px',
-            textAlign: 'center'
+            padding: '16px'
           }}
         />
 
         <CardContent>
+          <Typography
+            component="p"
+            variant="subtitle2"
+            color="text.secondary"
+            sx={{ mb: 2 }}
+          >
+            {props.date ? props.date.slice(0, 10) : ""}
+          </Typography>
+
           <Box
             sx={{
               display: 'flex',
-              justifyContent: 'center',
-              alignItems: 'baseline',
-              mb: 2,
-              padding: '20px'
+              justifyContent: 'space-between',
+              backgroundColor: '#f1f5f9',
+              borderRadius: '8px',
+              textAlign: 'center',
+              padding: '12px',
+              gap: 1
             }}
           >
-            <Typography
-              component="p"
-              variant="subtitle2"
-              color="text.primary"
-            >
-              Date: {props.date ? props.date.slice(0, 10) : ""}
-            </Typography>
+            <Box>
+              <Typography variant="caption" color="text.secondary">
+                Sets
+              </Typography>
+              <Typography variant="h6" fontWeight="bold">
+                {props.sets}
+              </Typography>
+            </Box>
+
+            <Box>
+              <Typography variant="caption" color="text.secondary">
+                Reps
+              </Typography>
+              <Typography variant="h6" fontWeight="bold">
+                {props.reps}
+              </Typography>
+            </Box>
+
+            <Box>
+              <Typography variant="caption" color="text.secondary">
+                Weight
+              </Typography>
+              <Typography variant="h6" fontWeight="bold">
+                {props.weight} kg
+              </Typography>
+            </Box>
           </Box>
-
-          <Typography>
-            Muscle Group: {props.muscleGroup}
-          </Typography>
-
-          <Typography>
-            Sets: {props.sets}
-          </Typography>
-
-          <Typography>
-            Reps: {props.reps}
-          </Typography>
-
-          <Typography>
-            Weight: {props.weight} kg
-          </Typography>
 
           <Typography
             component="p"
             variant="subtitle1"
-            align="center"
-            sx={{ fontStyle: 'italic' }}
+            sx={{ fontStyle: 'italic', mt: 2 }}
           >
             {props.notes}
           </Typography>
@@ -79,11 +96,11 @@ const Task = (props) => {
         <CardActions
           sx={{
             justifyContent: 'space-between',
-            padding: '20px'
+            padding: '16px'
           }}
         >
           <Button
-            variant="contained"
+            variant="outlined"
             size="small"
             color="primary"
             onClick={props.editTask}
@@ -92,7 +109,7 @@ const Task = (props) => {
           </Button>
 
           <Button
-            variant="contained"
+            variant="outlined"
             size="small"
             color="error"
             onClick={props.deleteTask}
