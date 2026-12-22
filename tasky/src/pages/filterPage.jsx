@@ -1,38 +1,20 @@
-import { useState, useEffect } from 'react';
+import { useState, useContext } from 'react';
+import { useQuery } from '@tanstack/react-query';
+import { AuthContext } from '../contexts/authContext';
 import { getTasks } from "../api/tasky-api";
 import { Container, Typography, TextField, MenuItem, Table, TableContainer, TableHead, TableBody, TableRow, TableCell } from '@mui/material';
 
 function FilterPage() {
 
+  const context = useContext(AuthContext);
   const [muscleGroup, setMuscleGroup] = useState("Chest");
-  const [tasks, setTasks] = useState(null);
-  const [error, setError] = useState("");
 
-  useEffect(() => {
-    let active = true;
-
-    getTasks(muscleGroup).then(tasks => {
-      if (!Array.isArray(tasks)) {
-        throw new Error("Unable to load workouts");
-      }
-
-      if (active) {
-        setTasks(tasks);
-      }
-    }).catch(() => {
-      if (active) {
-        setError("Unable to load workouts");
-      }
-    });
-
-    return () => {
-      active = false;
-    };
-  }, [muscleGroup]);
+  const { data: tasks = [], isPending, isError } = useQuery({
+    queryKey: ['workouts', context.userName, muscleGroup],
+    queryFn: () => getTasks(muscleGroup),
+  });
 
   const filterChangeHandler = (event) => {
-    setTasks(null);
-    setError("");
     setMuscleGroup(event.target.value);
   }
 
@@ -57,9 +39,9 @@ function FilterPage() {
         <MenuItem value="Arms">Arms</MenuItem>
       </TextField>
 
-      {error ? (
-        <Typography color="error">{error}</Typography>
-      ) : tasks === null ? (
+      {isError ? (
+        <Typography color="error">Unable to load workouts</Typography>
+      ) : isPending ? (
         <Typography>Loading workouts...</Typography>
       ) : tasks.length === 0 ? (
         <Typography>No workouts found.</Typography>
