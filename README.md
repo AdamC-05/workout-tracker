@@ -1,3 +1,20 @@
-# Web App Dev 2: Web API Labs
+# Workout Tracker
 
-Practical labs for the WAD2 module
+Web App Development 2 - Assignment 2
+
+
+## Overview
+
+Workout Tracker is an application that allows users
+to record, manage and track their gym workouts.
+
+## Features
+
+- User registration and login
+- Add, view, edit and delete workouts
+- Record exercise names, muscle groups, sets, reps, weight,
+  dates and notes
+- Filter workouts by muscle group
+- User-specific workout collections
+- React Query caching
+- Material UI interface
